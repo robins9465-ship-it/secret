@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        width: 90%;
+        max-width: 420px;
+        height: 320px;
+        text-align: center;
+        color: white;
+        z-index: 5;
+    }
+
+    h1 {
+        margin-bottom: 40px;
+    }
+
+    button {
+        padding: 14px 28px;
+        font-size: 1.1rem;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #yes {
+        background: #ff2e63;
+        color: white;
+    }
+
+    #no {
+        background: white;
+        color: #ff2e63;
+        position: absolute;
+        left: 60%;
+        top: 65%;
+    }
+
+    .message {
+        display: none;
+        font-size: 1.8rem;
+        margin-top: 30px;
+        animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Fireworks */
+    .firework {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+        to {
+            transform: translate(var(--x), var(--y));
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+    <h1 id="question">Kiran Will you be my Valentine? 💘</h1>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 💔</button>
+
+    <div class="message" id="msg">
+        💕 Happy Valentine's Day 💕<br>
+        I Love You ❤️
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const box = document.getElementById("box");
+    const msg = document.getElementById("msg");
+    const question = document.getElementById("question");
+
+    // Move NO button
+    function moveNoButton() {
+        const maxX = box.clientWidth - noBtn.offsetWidth;
+        const maxY = box.clientHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+    noBtn.addEventListener("click", e => e.preventDefault());
+
+    // Fireworks
+    function fireworks() {
+        for (let i = 0; i < 35; i++) {
+            const f = document.createElement("div");
+            f.className = "firework";
+            f.style.left = "50%";
+            f.style.top = "50%";
+            f.style.background = `hsl(${Math.random()*360},100%,70%)`;
+            f.style.setProperty("--x", `${(Math.random()-0.5)*300}px`);
+            f.style.setProperty("--y", `${(Math.random()-0.5)*300}px`);
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 1000);
+        }
+    }
+
+    // Love sound (no file)
+    function loveSound() {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.value = 440;
+        gain.gain.value = 0.12;
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        setTimeout(() => osc.stop(), 600);
+    }
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+        question.style.display = "none";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+
+        msg.style.display = "block";
+        fireworks();
+        loveSound();
+    });
+</script>
+
+</body>
+</html>
